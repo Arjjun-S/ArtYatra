@@ -7,7 +7,7 @@ const ArtifactInfo = forwardRef(
         {/* Phase 1: Artifact Period, Name & Date (Bottom Left) */}
         <div ref={primaryRef} className="annotation-block-primary">
           <div className="annotation-epoch-index">
-            <span className="annotation-num">{artifact.index}</span>
+            <span className="annotation-num">{artifact.number || artifact.index}</span>
             <span className="timeline-divider" aria-hidden="true" />
             <span className="annotation-period">{artifact.period}</span>
           </div>
@@ -35,30 +35,39 @@ const ArtifactInfo = forwardRef(
           )}
         </div>
 
-        {/* Phase 3: Archaeological Details & Provenance (Bottom Right) */}
+        {/* Phase 3: Archaeological Details & Technical Catalogue (Bottom Right) */}
         <div ref={technicalRef} className="annotation-block-technical">
           <div className="technical-heading">
             <span>Catalogue Details</span>
-            <span className="sub-caps">National Museum</span>
+            <span className="sub-caps">
+              {artifact.curatorialRepository ? artifact.curatorialRepository.split(",")[0] : "Museum Archive"}
+            </span>
           </div>
 
           <div className="technical-grid">
-            <div className="tech-spec-item">
-              <span className="tech-spec-label">Discovered</span>
-              <span className="tech-spec-value">{artifact.location}</span>
-            </div>
-            <div className="tech-spec-item">
-              <span className="tech-spec-label">Culture</span>
-              <span className="tech-spec-value">Indus Valley</span>
-            </div>
-            <div className="tech-spec-item">
-              <span className="tech-spec-label">Medium</span>
-              <span className="tech-spec-value">{artifact.material}</span>
-            </div>
-            <div className="tech-spec-item">
-              <span className="tech-spec-label">Dimensions</span>
-              <span className="tech-spec-value">{artifact.dimensions}</span>
-            </div>
+            {artifact.technicalDetails ? (
+              artifact.technicalDetails.map((item, idx) => (
+                <div key={idx} className="tech-spec-item">
+                  <span className="tech-spec-label">{item.label}</span>
+                  <span className="tech-spec-value">{item.value}</span>
+                </div>
+              ))
+            ) : (
+              <>
+                <div className="tech-spec-item">
+                  <span className="tech-spec-label">Location</span>
+                  <span className="tech-spec-value">{artifact.location}</span>
+                </div>
+                <div className="tech-spec-item">
+                  <span className="tech-spec-label">Medium</span>
+                  <span className="tech-spec-value">{artifact.material}</span>
+                </div>
+                <div className="tech-spec-item">
+                  <span className="tech-spec-label">Dimensions</span>
+                  <span className="tech-spec-value">{artifact.dimensions}</span>
+                </div>
+              </>
+            )}
           </div>
         </div>
 

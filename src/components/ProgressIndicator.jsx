@@ -21,6 +21,11 @@ export default function ProgressIndicator({ artifact }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const currentNumber = artifact ? artifact.number || artifact.index : "01";
+  const totalNumber = artifact ? artifact.totalArtifacts || "10" : "10";
+  const periodText = artifact ? artifact.period.toUpperCase() : "INDUS VALLEY CIVILIZATION";
+  const artifactName = artifact ? artifact.name : "Dancing Girl";
+
   return (
     <>
       {/* Top Hairline Scroll Progress Bar */}
@@ -39,14 +44,22 @@ export default function ProgressIndicator({ artifact }) {
         </a>
 
         <div className="header-timeline">
-          <span className="timeline-period-badge">
-            {artifact.period.toUpperCase()}
-          </span>
+          <div className="header-artifact-info">
+            <span className="timeline-period-badge">
+              {periodText}
+            </span>
+            <span className="header-artifact-name">
+              {artifactName}
+            </span>
+          </div>
 
-          <div className="timeline-index-wrap" aria-label="Artifact 1 of 10">
-            <span className="timeline-current">{artifact.index}</span>
+          <div
+            className="timeline-index-wrap"
+            aria-label={`Artifact ${currentNumber} of ${totalNumber}`}
+          >
+            <span className="timeline-current key-num">{currentNumber}</span>
             <span className="timeline-divider" aria-hidden="true" />
-            <span className="timeline-total">{artifact.totalArtifacts}</span>
+            <span className="timeline-total">{totalNumber}</span>
           </div>
         </div>
       </header>

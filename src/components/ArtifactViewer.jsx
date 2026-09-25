@@ -1,8 +1,9 @@
 import React, { useRef, useEffect, useState, useCallback } from "react";
-import { gsap, ScrollTrigger } from "../animations/timeline";
+import { gsap } from "../animations/timeline";
+import { createArtifactRotationTimeline } from "../animations/artifactRotation";
 import ArtifactInfo from "./ArtifactInfo";
 
-export default function ArtifactViewer({ artifact }) {
+export default function ArtifactViewer({ artifact, onActive }) {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -23,12 +24,14 @@ export default function ArtifactViewer({ artifact }) {
   const getFrameUrl = useCallback(
     (index) => {
       const frameNum = String(index + 1).padStart(3, "0");
-      return `${artifact.framePath}${artifact.framePrefix}${frameNum}${artifact.frameExtension}`;
+      const prefix = artifact.framePrefix || "frame-";
+      const ext = artifact.frameExtension || ".png";
+      return `${artifact.framePath}${prefix}${frameNum}${ext}`;
     },
     [artifact]
   );
 
-  // Draw a specific frame to canvas
+  // Draw a specific frame to canvas with nearest-frame fallback
   const drawFrame = useCallback(
     (frameIndex) => {
       const canvas = canvasRef.current;
@@ -36,7 +39,7 @@ export default function ArtifactViewer({ artifact }) {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const totalFrames = artifact.totalFrames;
+      const totalFrames = artifact.totalFrames || 100;
       const images = imagesRef.current;
 
       // Find nearest loaded image if target frame isn't loaded yet
@@ -62,7 +65,6 @@ export default function ArtifactViewer({ artifact }) {
 
       currentFrameRef.current = frameIndex;
 
-      const dpr = window.devicePixelRatio || 1;
       const width = canvas.width;
       const height = canvas.height;
 
@@ -74,8 +76,8 @@ export default function ArtifactViewer({ artifact }) {
       const imgRatio = img.naturalWidth / img.naturalHeight;
       const canvasRatio = width / height;
 
-      // Give generous museum breathing room (scale factor e.g. 0.82)
-      const scaleMultiplier = window.innerWidth <= 768 ? 0.92 : 0.84;
+      // Give generous museum breathing room
+      const scaleMultiplier = window.innerWidth <= 768 ? 0.90 : 0.82;
 
       let drawWidth, drawHeight;
       if (canvasRatio > imgRatio) {
@@ -103,7 +105,7 @@ export default function ArtifactViewer({ artifact }) {
 
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
-    
+
     canvas.width = Math.round(rect.width * dpr);
     canvas.height = Math.round(rect.height * dpr);
 
@@ -113,7 +115,7 @@ export default function ArtifactViewer({ artifact }) {
   // Preload frame images
   useEffect(() => {
     let isCancelled = false;
-    const totalFrames = artifact.totalFrames;
+    const totalFrames = artifact.totalFrames || 100;
     const images = new Array(totalFrames);
     imagesRef.current = images;
 
@@ -131,7 +133,7 @@ export default function ArtifactViewer({ artifact }) {
 
     // 2. Preload all remaining frames in parallel
     for (let i = 0; i < totalFrames; i++) {
-      if (i === 0) continue; // Already started
+      if (i === 0) continue;
       const img = new Image();
       img.src = getFrameUrl(i);
       images[i] = img;
@@ -175,97 +177,39 @@ export default function ArtifactViewer({ artifact }) {
     };
   }, [handleResize]);
 
-  // GSAP ScrollTrigger timeline orchestration
+  // GSAP ScrollTrigger timeline orchestration via reusable artifactRotation module
   useEffect(() => {
     if (!sectionRef.current || !stageRef.current) return;
 
     const ctx = gsap.context(() => {
-      const frameTracker = { frame: 0 };
-      const totalFrames = artifact.totalFrames;
-
-      // Master scrubbed timeline across 500vh
-      const masterTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom bottom",
-          pin: stageRef.current,
-          scrub: 0.5,
-          anticipatePin: 1
-        }
+      createArtifactRotationTimeline({
+        sectionEl: sectionRef.current,
+        stageEl: stageRef.current,
+        totalFrames: artifact.totalFrames || 100,
+        onFrameUpdate: drawFrame,
+        primaryTextEl: primaryTextRef.current,
+        narrativeTextEl: narrativeTextRef.current,
+        technicalTextEl: technicalTextRef.current,
+        onActive: () => onActive && onActive(artifact)
       });
-
-      // Frame scrubbing: linear progression 0 -> (totalFrames - 1)
-      masterTl.to(
-        frameTracker,
-        {
-          frame: totalFrames - 1,
-          ease: "none",
-          duration: 10,
-          onUpdate: () => {
-            const frameIndex = Math.min(
-              totalFrames - 1,
-              Math.max(0, Math.round(frameTracker.frame))
-            );
-            drawFrame(frameIndex);
-          }
-        },
-        0
-      );
-
-      // Phase 1: 01 INDUS VALLEY & DANCING GIRL (1.2 to 3.8)
-      if (primaryTextRef.current) {
-        masterTl.fromTo(
-          primaryTextRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" },
-          1.2
-        );
-        // Subtle dim / hold
-        masterTl.to(
-          primaryTextRef.current,
-          { opacity: 0.85, duration: 1 },
-          3.5
-        );
-      }
-
-      // Phase 2: Curatorial Narrative (3.6 to 6.4)
-      if (narrativeTextRef.current) {
-        masterTl.fromTo(
-          narrativeTextRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" },
-          3.8
-        );
-        // Dim as user moves toward technical details
-        masterTl.to(
-          narrativeTextRef.current,
-          { opacity: 0.25, duration: 1 },
-          6.5
-        );
-      }
-
-      // Phase 3: Technical Specifications & Catalogue Card (6.2 to 9.2)
-      if (technicalTextRef.current) {
-        masterTl.fromTo(
-          technicalTextRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" },
-          6.5
-        );
-      }
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [artifact, drawFrame]);
+  }, [artifact, drawFrame, onActive]);
 
   return (
     <section
+      id={artifact.id}
       ref={sectionRef}
       className="artifact-experience"
+      style={{ backgroundColor: artifact.backgroundColor || "var(--bg-primary)" }}
       aria-label={`${artifact.name} Scroll-Controlled Viewer`}
     >
-      <div ref={stageRef} className="artifact-sticky-stage">
+      <div
+        ref={stageRef}
+        className="artifact-sticky-stage"
+        style={{ backgroundColor: artifact.backgroundColor || "var(--bg-primary)" }}
+      >
         {/* Preloader Subtle Progress Indicator */}
         {!isPreloaded && (
           <div className="canvas-loader" aria-hidden="true">
