@@ -2,6 +2,15 @@ import React, { forwardRef } from "react";
 
 const ArtifactInfo = forwardRef(
   ({ artifact, primaryRef, narrativeRef, technicalRef }, ref) => {
+    const studyType =
+      artifact.mediaType === "painting"
+        ? "Detail & Pigment Study"
+        : artifact.mediaType === "architecture"
+        ? "Architectural Study"
+        : artifact.isPlaceholder
+        ? "Heritage Monograph"
+        : "360° Rotational Study";
+
     return (
       <div ref={ref} className="editorial-overlay" aria-hidden="false">
         {/* Phase 1: Artifact Period, Name & Date (Bottom Left) */}
@@ -12,7 +21,9 @@ const ArtifactInfo = forwardRef(
             <span className="annotation-period">{artifact.period}</span>
           </div>
 
-          <h2 className="annotation-title serif-title">{artifact.name}</h2>
+          <h2 className="annotation-title serif-title">
+            {artifact.title || artifact.name}
+          </h2>
           <p className="annotation-date">{artifact.date}</p>
         </div>
 
@@ -40,7 +51,7 @@ const ArtifactInfo = forwardRef(
           <div className="technical-heading">
             <span>Catalogue Details</span>
             <span className="sub-caps">
-              {artifact.curatorialRepository ? artifact.curatorialRepository.split(",")[0] : "Museum Archive"}
+              {artifact.location ? artifact.location.split(",")[0] : "India"}
             </span>
           </div>
 
@@ -71,10 +82,10 @@ const ArtifactInfo = forwardRef(
           </div>
         </div>
 
-        {/* Subtle Scroll / Rotation Hint at the base */}
+        {/* Subtle Study Label at the base */}
         <div className="rotation-guide" aria-hidden="true">
           <span className="rotation-line" />
-          <span>360° Rotational Study</span>
+          <span>{studyType}</span>
           <span className="rotation-line" />
         </div>
       </div>

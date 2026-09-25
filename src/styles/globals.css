@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  --bg-primary: #ece6cf;
+  --bg-primary: #F2EEDC;
   --bg-paper: #f4efdf;
   --bg-surface: #e5dec5;
   --text-primary: #191714;
@@ -780,3 +780,191 @@ body::before {
     gap: 0.75rem;
   }
 }
+
+/* ==========================================================================
+   Museum Placeholder Media Frame (Ajanta Cave, Brihadeeswarar, Warli)
+   ========================================================================== */
+
+.museum-placeholder-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  padding: 2rem;
+}
+
+.museum-placeholder-frame {
+  position: relative;
+  width: min(720px, 80vw);
+  height: min(440px, 55vh);
+  border: 1px solid var(--border-medium);
+  background: rgba(242, 238, 220, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem;
+}
+
+.placeholder-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--accent-terracotta);
+  border-style: solid;
+}
+
+.placeholder-corner.top-left {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.placeholder-corner.top-right {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+}
+
+.placeholder-corner.bottom-left {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+}
+
+.placeholder-corner.bottom-right {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.placeholder-inner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.placeholder-number {
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--accent-terracotta);
+}
+
+.placeholder-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.placeholder-divider {
+  width: 32px;
+  height: 1px;
+  background-color: var(--border-medium);
+  margin: 0.25rem 0;
+}
+
+.placeholder-status {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+.placeholder-meta {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Section 25: Closing Section
+   ========================================================================== */
+
+.closing-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.closing-content {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.closing-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  color: var(--accent-terracotta);
+}
+
+.closing-title {
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.closing-title span.yatra {
+  font-style: italic;
+  color: var(--accent-terracotta);
+}
+
+.closing-subtext {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.closing-back-button {
+  margin-top: 1.5rem;
+  background: transparent;
+  border: 1px solid var(--border-medium);
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.closing-back-button:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

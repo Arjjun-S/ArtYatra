@@ -48,8 +48,8 @@ export default function Hero({ onScrollClick }) {
         </h1>
 
         <p ref={subtextRef} className="hero-subtext">
-          A journey through thousands of years of Indian art, craft, architecture
-          and cultural expression.
+          A journey through thousands of years of
+          Indian art, craft, architecture and culture.
         </p>
       </div>
 
