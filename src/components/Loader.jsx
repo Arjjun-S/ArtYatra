@@ -9,17 +9,17 @@ export default function Loader({ onComplete }) {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     const progressTracker = { value: 0 };
-    const duration = prefersReducedMotion ? 0.4 : 1.8;
+    // Exactly 3.0 seconds duration for a calm, cinematic museum opening
+    const duration = prefersReducedMotion ? 0.4 : 3.0;
 
-    // Track critical initial asset loading (First Dancing Girl frame + fonts)
     let assetsReady = false;
 
+    // Check critical initial assets in background
     const img = new Image();
     img.src = "/artifacts/dancing-girl/frame-001.png";
     const checkAssets = () => {
@@ -34,10 +34,9 @@ export default function Loader({ onComplete }) {
     img.onload = checkAssets;
     img.onerror = checkAssets;
 
-    // Safety fallback: ensure assets are deemed ready within 2.5 seconds
     const fallbackTimer = setTimeout(() => {
       assetsReady = true;
-    }, 2500);
+    }, 4000);
 
     const ctx = gsap.context(() => {
       const masterTl = gsap.timeline({
@@ -57,19 +56,19 @@ export default function Loader({ onComplete }) {
         }
       });
 
-      // 1. Title fade-in (starts slightly transparent, fades in slowly and smoothly)
+      // 1. Title fade-in
       masterTl.fromTo(
         titleRef.current,
-        { opacity: 0.15, y: 6 },
+        { opacity: 0.1, y: 8 },
         {
           opacity: 1,
           y: 0,
-          duration: prefersReducedMotion ? 0.2 : 0.8,
+          duration: prefersReducedMotion ? 0.2 : 0.9,
           ease: "power2.out"
         }
       );
 
-      // 2. Progress line gradually fills & percentage smoothly updates from 0 to 100
+      // 2. 3-second organic progress fill & percentage progression from 0 to 100%
       masterTl.to(
         progressTracker,
         {
@@ -86,7 +85,7 @@ export default function Loader({ onComplete }) {
             }
           }
         },
-        "-=0.3"
+        0.15
       );
     }, containerRef);
 

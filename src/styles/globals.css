@@ -149,7 +149,6 @@ body::before {
   height: 100%;
   width: 0%;
   background-color: var(--accent-terracotta);
-  transition: width 0.05s linear;
 }
 
 .cinematic-loader-status {
