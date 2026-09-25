@@ -1,0 +1,715 @@
+/* ==========================================================================
+   ArtYatra — Digital Museum Design System & Typography
+   ========================================================================== */
+
+:root {
+  --bg-primary: #ece6cf;
+  --bg-paper: #f4efdf;
+  --bg-surface: #e5dec5;
+  --text-primary: #191714;
+  --text-secondary: #5e564a;
+  --text-muted: #8b8070;
+  --text-subtle: #aba08f;
+  --accent-terracotta: #a04e30;
+  --accent-terracotta-muted: #88432a;
+  --accent-bronze: #845d3b;
+  --border-hairline: rgba(25, 23, 20, 0.1);
+  --border-medium: rgba(25, 23, 20, 0.22);
+  
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --ease-cinematic: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Reset & Base Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* Subtle Museum Grain Overlay (Very faint, non-intrusive) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.025;
+  background-image: radial-gradient(#191714 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Typography Presets */
+.serif-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.sub-caps {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Header & Progress Indicator
+   ========================================================================== */
+
+.museum-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  padding: 0 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(236, 230, 207, 0.9) 0%, rgba(236, 230, 207, 0) 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s ease, background 0.4s ease;
+}
+
+.museum-header.scrolled {
+  border-color: var(--border-hairline);
+  background: rgba(236, 230, 207, 0.92);
+}
+
+.museum-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.brand-tag {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.header-timeline {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.timeline-index-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.timeline-current {
+  color: var(--accent-terracotta);
+  font-weight: 700;
+}
+
+.timeline-divider {
+  width: 24px;
+  height: 1px;
+  background-color: var(--border-medium);
+}
+
+.timeline-total {
+  color: var(--text-muted);
+}
+
+.timeline-period-badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(160, 78, 48, 0.08);
+  color: var(--accent-terracotta);
+  border: 1px solid rgba(160, 78, 48, 0.2);
+}
+
+/* Scroll progress track on top */
+.museum-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  z-index: 101;
+}
+
+.museum-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-terracotta);
+  transition: width 0.1s linear;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5rem 2rem 3rem 2rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.hero-label {
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.hero-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(3.75rem, 8vw, 7.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 2.25rem;
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.hero-heading span.yatra {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-terracotta);
+  margin-left: 0.1em;
+}
+
+.hero-subtext {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(15px);
+  cursor: pointer;
+  user-select: none;
+}
+
+.hero-scroll-hint {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(to bottom, var(--text-muted) 0%, transparent 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--accent-terracotta);
+  animation: scrollDown 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scrollDown {
+  0% { transform: translateY(-100%); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+/* ==========================================================================
+   Artifact Pinned Viewer Section (500vh container)
+   ========================================================================== */
+
+.artifact-experience {
+  position: relative;
+  width: 100%;
+  height: 500vh; /* Controlled space for GSAP ScrollTrigger */
+  background-color: var(--bg-primary);
+}
+
+.artifact-sticky-stage {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Canvas Canvas Stage */
+.canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.artifact-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Loading Overlay for Preloading Frames */
+.canvas-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 15;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.loader-bar-bg {
+  width: 140px;
+  height: 2px;
+  background-color: var(--border-medium);
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background-color: var(--accent-terracotta);
+  transition: width 0.2s ease-out;
+}
+
+/* ==========================================================================
+   Artifact Editorial Annotations & Typography Layer
+   ========================================================================== */
+
+.editorial-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6rem 4rem 4rem 4rem;
+}
+
+/* Phase 1: Left / Bottom-Left Title & Period */
+.annotation-block-primary {
+  position: absolute;
+  left: 4.5rem;
+  bottom: 4.5rem;
+  max-width: 420px;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+.annotation-epoch-index {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.annotation-num {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--accent-terracotta);
+}
+
+.annotation-period {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.annotation-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+}
+
+.annotation-date {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--accent-terracotta-muted);
+}
+
+/* Phase 2: Right Curatorial Narrative */
+.annotation-block-narrative {
+  position: absolute;
+  right: 4.5rem;
+  top: 25%;
+  max-width: 380px;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+  text-align: left;
+}
+
+.narrative-header {
+  margin-bottom: 1rem;
+}
+
+.narrative-paragraph {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.curatorial-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 1.25rem;
+}
+
+.curatorial-note-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.note-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.note-desc {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Phase 3: Bottom / Right Archaeological Technical Specs */
+.annotation-block-technical {
+  position: absolute;
+  right: 4.5rem;
+  bottom: 4.5rem;
+  max-width: 440px;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+  background: rgba(244, 239, 223, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-hairline);
+  padding: 1.75rem 2rem;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+.technical-heading {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.technical-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
+
+.tech-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tech-spec-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tech-spec-value {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Interactive Rotation Hint (Bottom center) */
+.rotation-guide {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.rotation-line {
+  width: 24px;
+  height: 1px;
+  background-color: var(--border-medium);
+}
+
+/* ==========================================================================
+   Outro / Next Section Teaser
+   ========================================================================== */
+
+.section-transitional-footer {
+  position: relative;
+  width: 100%;
+  padding: 8rem 2rem;
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.transitional-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-style: italic;
+  font-weight: 300;
+  max-width: 680px;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.transitional-author {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .museum-header {
+    padding: 0 2rem;
+  }
+  
+  .annotation-block-primary {
+    left: 2.5rem;
+    bottom: 3.5rem;
+  }
+  
+  .annotation-block-narrative {
+    right: 2.5rem;
+    top: 20%;
+    max-width: 320px;
+  }
+  
+  .annotation-block-technical {
+    right: 2.5rem;
+    bottom: 3.5rem;
+    max-width: 380px;
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .museum-header {
+    padding: 0 1.25rem;
+    height: 60px;
+  }
+  
+  .brand-title {
+    font-size: 1.35rem;
+  }
+  
+  .brand-tag {
+    display: none;
+  }
+  
+  .timeline-period-badge {
+    display: none;
+  }
+
+  .editorial-overlay {
+    padding: 4.5rem 1.5rem 2rem 1.5rem;
+  }
+  
+  .annotation-block-primary {
+    left: 1.5rem;
+    bottom: 2rem;
+    max-width: calc(100% - 3rem);
+  }
+
+  .annotation-title {
+    font-size: 2.4rem;
+  }
+  
+  .annotation-block-narrative {
+    position: absolute;
+    top: auto;
+    bottom: 2rem;
+    right: 1.5rem;
+    left: 1.5rem;
+    max-width: calc(100% - 3rem);
+    background: rgba(236, 230, 207, 0.95);
+    padding: 1.25rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-hairline);
+  }
+  
+  .annotation-block-technical {
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 2rem;
+    max-width: calc(100% - 3rem);
+    padding: 1.25rem;
+  }
+
+  .technical-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
