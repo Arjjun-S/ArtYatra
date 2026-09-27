@@ -1,3 +1,6 @@
+const base = import.meta.env.BASE_URL || "/";
+const getAssetPath = (path) => `${base}${path.replace(/^\//, "")}`;
+
 export const artifacts = [
   {
     id: "dancingGirl",
@@ -31,8 +34,8 @@ export const artifacts = [
       }
     ],
     mediaType: "turntable",
-    mediaPath: "/artifacts/dancing-girl/",
-    framePath: "/artifacts/dancing-girl/",
+    mediaPath: getAssetPath("artifacts/dancing-girl/"),
+    framePath: getAssetPath("artifacts/dancing-girl/"),
     framePrefix: "frame-",
     frameExtension: ".png",
     totalFrames: 100,
@@ -71,8 +74,8 @@ export const artifacts = [
       }
     ],
     mediaType: "turntable",
-    mediaPath: "/artifacts/priest-king/",
-    framePath: "/artifacts/priest-king/",
+    mediaPath: getAssetPath("artifacts/priest-king/"),
+    framePath: getAssetPath("artifacts/priest-king/"),
     framePrefix: "frame-",
     frameExtension: ".png",
     totalFrames: 100,
@@ -111,8 +114,8 @@ export const artifacts = [
       }
     ],
     mediaType: "painting",
-    mediaPath: "/artifacts/padmapani/",
-    framePath: "/artifacts/padmapani/",
+    mediaPath: getAssetPath("artifacts/padmapani/"),
+    framePath: getAssetPath("artifacts/padmapani/"),
     framePrefix: "frame-",
     frameExtension: ".jpg",
     totalFrames: 100,
@@ -128,10 +131,10 @@ export const artifacts = [
     subPeriod: "Rock-Cut Monumental Architecture",
     name: "Ajanta Cave",
     title: "Ajanta Cave",
-    date: "5th Century CE",
+    date: "5th century CE",
     type: "Rock-cut Architecture",
     location: "Ajanta, Maharashtra",
-    material: "Monolithic Basalt Rock",
+    material: "Basalt / rock-cut architecture",
     dimensions: "Complex of 30 Monolithic Caves",
     description:
       "A rock-cut Buddhist architectural complex known for its monumental caves, sculpture and painted interiors.",
@@ -146,15 +149,14 @@ export const artifacts = [
         text: "Entire chaitya-grihas (prayer halls) and viharas (monasteries) carved directly out of the crescent-shaped gorge above the Waghur River."
       }
     ],
-    mediaType: "placeholder",
-    mediaPath: "/artifacts/ajanta-cave/",
-    framePath: "/artifacts/ajanta-cave/",
+    mediaType: "architecture",
+    mediaPath: getAssetPath("artifacts/ajanta-cave/"),
+    framePath: getAssetPath("artifacts/ajanta-cave/"),
     framePrefix: "frame-",
     frameExtension: ".jpg",
     totalFrames: 100,
     backgroundColor: "#f2eedc",
-    isPlaceholder: true,
-    placeholderCategory: "architecture"
+    isPlaceholder: false
   },
   {
     id: "nataraja",
@@ -188,8 +190,8 @@ export const artifacts = [
       }
     ],
     mediaType: "turntable",
-    mediaPath: "/artifacts/nataraja/",
-    framePath: "/artifacts/nataraja/",
+    mediaPath: getAssetPath("artifacts/nataraja/"),
+    framePath: getAssetPath("artifacts/nataraja/"),
     framePrefix: "frame-",
     frameExtension: ".jpg",
     totalFrames: 100,
@@ -206,7 +208,7 @@ export const artifacts = [
     name: "Brihadeeswarar Temple",
     title: "Brihadeeswarar Temple",
     date: "1003–1010 CE",
-    type: "Temple Architecture",
+    type: "Architecture",
     location: "Thanjavur, Tamil Nadu",
     material: "Granite",
     dimensions: "Vimana height: 66 m",
@@ -223,15 +225,14 @@ export const artifacts = [
         text: "One of the tallest temple towers in South India, crowned by an octagonal monolithic granite sikhara weighing an estimated 80 tons."
       }
     ],
-    mediaType: "placeholder",
-    mediaPath: "/artifacts/brihadeeswara/",
-    framePath: "/artifacts/brihadeeswara/",
+    mediaType: "architecture",
+    mediaPath: getAssetPath("artifacts/brihadeeswara/"),
+    framePath: getAssetPath("artifacts/brihadeeswara/"),
     framePrefix: "frame-",
     frameExtension: ".jpg",
-    totalFrames: 100,
+    totalFrames: 74,
     backgroundColor: "#f2eedc",
-    isPlaceholder: true,
-    placeholderCategory: "architecture"
+    isPlaceholder: false
   },
   {
     id: "tajMahal",
@@ -265,8 +266,8 @@ export const artifacts = [
       }
     ],
     mediaType: "architecture",
-    mediaPath: "/artifacts/taj-mahal/",
-    framePath: "/artifacts/taj-mahal/",
+    mediaPath: getAssetPath("artifacts/taj-mahal/"),
+    framePath: getAssetPath("artifacts/taj-mahal/"),
     framePrefix: "frame-",
     frameExtension: ".jpg",
     totalFrames: 100,
@@ -305,8 +306,8 @@ export const artifacts = [
       }
     ],
     mediaType: "painting",
-    mediaPath: "/artifacts/jahangir-sufi/",
-    framePath: "/artifacts/jahangir-sufi/",
+    mediaPath: getAssetPath("artifacts/jahangir-sufi/"),
+    framePath: getAssetPath("artifacts/jahangir-sufi/"),
     framePrefix: "frame-",
     frameExtension: ".jpg",
     totalFrames: 100,
@@ -345,8 +346,8 @@ export const artifacts = [
       }
     ],
     mediaType: "painting",
-    mediaPath: "/artifacts/madhubani/",
-    framePath: "/artifacts/madhubani/",
+    mediaPath: getAssetPath("artifacts/madhubani/"),
+    framePath: getAssetPath("artifacts/madhubani/"),
     framePrefix: "frame-",
     frameExtension: ".jpg",
     totalFrames: 100,
@@ -362,16 +363,16 @@ export const artifacts = [
     subPeriod: "Indigenous Tribal Heritage",
     name: "Warli Art",
     title: "Warli Art",
-    date: "20th Century",
-    type: "Tribal Painting",
+    date: "20th century",
+    type: "Folk Painting",
     location: "Maharashtra",
-    material: "Rice-paste pigment",
+    material: "Natural pigment / rice-paste painting",
     dimensions: "Mud walls / paper canvas",
     description:
-      "A tribal painting tradition from Maharashtra, known for its restrained geometric figures, ritual scenes and depictions of everyday life.",
+      "A traditional painting practice from Maharashtra known for geometric human figures, ritual scenes and depictions of everyday life.",
     technicalDetails: [
       { label: "Location", value: "Maharashtra" },
-      { label: "Medium", value: "Rice-paste pigment" },
+      { label: "Medium", value: "Natural pigment / rice-paste painting" },
       { label: "Tradition", value: "Warli Tradition" }
     ],
     curatorialNotes: [
@@ -380,14 +381,13 @@ export const artifacts = [
         text: "Expresses life through primary shapes: circle (sun and moon), triangle (mountains and trees), and square (sacred enclosure)."
       }
     ],
-    mediaType: "placeholder",
-    mediaPath: "/artifacts/warli/",
-    framePath: "/artifacts/warli/",
+    mediaType: "painting",
+    mediaPath: getAssetPath("artifacts/warli/"),
+    framePath: getAssetPath("artifacts/warli/"),
     framePrefix: "frame-",
     frameExtension: ".jpg",
-    totalFrames: 100,
+    totalFrames: 70,
     backgroundColor: "#f2eedc",
-    isPlaceholder: true,
-    placeholderCategory: "painting"
+    isPlaceholder: false
   }
 ];

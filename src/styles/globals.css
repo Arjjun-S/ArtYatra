@@ -579,7 +579,128 @@ body::before {
   color: var(--text-secondary);
 }
 
-/* Phase 3: Bottom / Right Archaeological Technical Specs */
+/* ==========================================================================
+   Museum Catalogue Information Panel (Catalogue Details + Curatorial Note)
+   ========================================================================== */
+
+.artifact-information-panel {
+  position: absolute;
+  right: 4.5rem;
+  top: 18%;
+  max-width: 400px;
+  width: calc(100% - 9rem);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 1.5rem 1.65rem;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+  pointer-events: auto;
+  z-index: 25;
+  text-align: left;
+}
+
+/* Phase 2: Catalogue Details Section */
+.catalogue-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.catalogue-heading {
+  margin-bottom: 0.85rem;
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.25rem;
+}
+
+.catalogue-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.catalogue-label {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.catalogue-value {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+/* Subtle Hairline Divider between Catalogue Details & Curatorial Note */
+.information-panel-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-hairline);
+  margin: 1.25rem 0;
+}
+
+/* Phase 3: Curatorial Note Section */
+.curatorial-note {
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(15px);
+  will-change: opacity, transform;
+}
+
+.curatorial-heading {
+  margin-bottom: 0.6rem;
+}
+
+.curatorial-paragraph {
+  font-family: var(--font-serif);
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.curatorial-observations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-top: 1px dashed var(--border-hairline);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.curatorial-observation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.observation-label {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.observation-desc {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Legacy fallback: Bottom / Right Archaeological Technical Specs */
 .annotation-block-technical {
   position: absolute;
   right: 4.5rem;
@@ -771,6 +892,13 @@ body::before {
     left: 2.5rem;
     bottom: 3.5rem;
   }
+
+  .artifact-information-panel {
+    right: 2.5rem;
+    top: 15%;
+    max-width: 350px;
+    padding: 1.25rem 1.4rem;
+  }
   
   .annotation-block-narrative {
     right: 2.5rem;
@@ -820,6 +948,34 @@ body::before {
 
   .annotation-title {
     font-size: 2.4rem;
+  }
+
+  .artifact-information-panel {
+    position: absolute;
+    top: auto;
+    bottom: 1.5rem;
+    right: 1.25rem;
+    left: 1.25rem;
+    max-width: calc(100% - 2.5rem);
+    width: auto;
+    padding: 1.15rem 1.25rem;
+    max-height: 42vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .catalogue-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 0.85rem;
+  }
+
+  .information-panel-divider {
+    margin: 0.85rem 0;
+  }
+
+  .curatorial-paragraph {
+    font-size: 0.88rem;
+    line-height: 1.45;
   }
   
   .annotation-block-narrative {

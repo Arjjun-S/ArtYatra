@@ -11,8 +11,9 @@ export default function ArtifactSection({ artifact, onActive }) {
   const infoRef = useRef(null);
 
   const primaryTextRef = useRef(null);
-  const narrativeTextRef = useRef(null);
-  const technicalTextRef = useRef(null);
+  const catalogueTextRef = useRef(null);
+  const curatorialTextRef = useRef(null);
+  const panelRef = useRef(null);
 
   useEffect(() => {
     if (!sectionRef.current || !stageRef.current) return;
@@ -22,8 +23,12 @@ export default function ArtifactSection({ artifact, onActive }) {
         sectionEl: sectionRef.current,
         stageEl: stageRef.current,
         primaryTextEl: primaryTextRef.current,
-        narrativeTextEl: narrativeTextRef.current,
-        technicalTextEl: technicalTextElRef(),
+        catalogueTextEl: catalogueTextRef.current,
+        curatorialTextEl: curatorialTextRef.current,
+        panelEl: panelRef.current,
+        // Fallbacks for compatibility
+        narrativeTextEl: curatorialTextRef.current,
+        technicalTextEl: catalogueTextRef.current,
         onProgress: (prog) => {
           if (mediaRef.current?.updateProgress) {
             mediaRef.current.updateProgress(prog);
@@ -35,8 +40,6 @@ export default function ArtifactSection({ artifact, onActive }) {
 
     return () => ctx.revert();
   }, [artifact, onActive]);
-
-  const technicalTextElRef = () => technicalTextRef.current;
 
   return (
     <section
@@ -59,8 +62,9 @@ export default function ArtifactSection({ artifact, onActive }) {
           ref={infoRef}
           artifact={artifact}
           primaryRef={primaryTextRef}
-          narrativeRef={narrativeTextRef}
-          technicalRef={technicalTextRef}
+          catalogueRef={catalogueTextRef}
+          curatorialRef={curatorialTextRef}
+          panelRef={panelRef}
         />
       </div>
     </section>

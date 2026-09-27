@@ -21,7 +21,8 @@ export default function Loader({ onComplete }) {
 
     // Check critical initial assets in background
     const img = new Image();
-    img.src = "/artifacts/dancing-girl/frame-001.png";
+    const base = import.meta.env.BASE_URL || "/";
+    img.src = `${base}${base.endsWith("/") ? "" : "/"}artifacts/dancing-girl/frame-001.png`;
     const checkAssets = () => {
       if (document.fonts?.ready) {
         document.fonts.ready.then(() => {

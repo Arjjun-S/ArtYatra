@@ -1,7 +1,21 @@
 import React, { forwardRef } from "react";
+import CatalogueDetails from "./CatalogueDetails";
+import CuratorialNote from "./CuratorialNote";
 
 const ArtifactInfo = forwardRef(
-  ({ artifact, primaryRef, narrativeRef, technicalRef }, ref) => {
+  (
+    {
+      artifact,
+      primaryRef,
+      catalogueRef,
+      curatorialRef,
+      panelRef,
+      // Backwards compatibility props if called by existing code
+      narrativeRef,
+      technicalRef
+    },
+    ref
+  ) => {
     const studyType =
       artifact.mediaType === "painting"
         ? "Detail & Pigment Study"
@@ -10,6 +24,9 @@ const ArtifactInfo = forwardRef(
         : artifact.isPlaceholder
         ? "Heritage Monograph"
         : "360° Rotational Study";
+
+    const resolvedCatalogueRef = catalogueRef || technicalRef;
+    const resolvedCuratorialRef = curatorialRef || narrativeRef;
 
     return (
       <div ref={ref} className="editorial-overlay" aria-hidden="false">
@@ -27,59 +44,11 @@ const ArtifactInfo = forwardRef(
           <p className="annotation-date">{artifact.date}</p>
         </div>
 
-        {/* Phase 2: Curatorial Narrative (Upper Right) */}
-        <div ref={narrativeRef} className="annotation-block-narrative">
-          <div className="narrative-header">
-            <span className="label-caps">Curatorial Note</span>
-          </div>
-          <p className="narrative-paragraph">{artifact.description}</p>
-
-          {artifact.curatorialNotes && (
-            <div className="curatorial-notes-list">
-              {artifact.curatorialNotes.slice(0, 2).map((note, idx) => (
-                <div key={idx} className="curatorial-note-item">
-                  <span className="note-label">{note.title}</span>
-                  <span className="note-desc">{note.text}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Phase 3: Archaeological Details & Technical Catalogue (Bottom Right) */}
-        <div ref={technicalRef} className="annotation-block-technical">
-          <div className="technical-heading">
-            <span>Catalogue Details</span>
-            <span className="sub-caps">
-              {artifact.location ? artifact.location.split(",")[0] : "India"}
-            </span>
-          </div>
-
-          <div className="technical-grid">
-            {artifact.technicalDetails ? (
-              artifact.technicalDetails.map((item, idx) => (
-                <div key={idx} className="tech-spec-item">
-                  <span className="tech-spec-label">{item.label}</span>
-                  <span className="tech-spec-value">{item.value}</span>
-                </div>
-              ))
-            ) : (
-              <>
-                <div className="tech-spec-item">
-                  <span className="tech-spec-label">Location</span>
-                  <span className="tech-spec-value">{artifact.location}</span>
-                </div>
-                <div className="tech-spec-item">
-                  <span className="tech-spec-label">Medium</span>
-                  <span className="tech-spec-value">{artifact.material}</span>
-                </div>
-                <div className="tech-spec-item">
-                  <span className="tech-spec-label">Dimensions</span>
-                  <span className="tech-spec-value">{artifact.dimensions}</span>
-                </div>
-              </>
-            )}
-          </div>
+        {/* Phase 2: Museum Information Container (Catalogue Details + Curatorial Note) */}
+        <div ref={panelRef} className="artifact-information-panel">
+          <CatalogueDetails ref={resolvedCatalogueRef} artifact={artifact} />
+          <div className="information-panel-divider" aria-hidden="true" />
+          <CuratorialNote ref={resolvedCuratorialRef} artifact={artifact} />
         </div>
 
         {/* Subtle Study Label at the base */}

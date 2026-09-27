@@ -26,7 +26,12 @@ export default function ArtifactViewer({ artifact, onActive }) {
       const frameNum = String(index + 1).padStart(3, "0");
       const prefix = artifact.framePrefix || "frame-";
       const ext = artifact.frameExtension || ".png";
-      return `${artifact.framePath}${prefix}${frameNum}${ext}`;
+      const basePath = import.meta.env.BASE_URL || "/";
+      const rawPath = artifact.framePath || "artifacts/";
+      const cleanPath = rawPath.startsWith(basePath)
+        ? rawPath
+        : `${basePath}${rawPath.replace(/^\//, "")}`;
+      return `${cleanPath}${prefix}${frameNum}${ext}`;
     },
     [artifact]
   );

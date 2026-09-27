@@ -7,6 +7,13 @@ if (typeof window !== "undefined") {
 
 /**
  * Creates the master pinned scroll timeline for any ArtYatra artifact section.
+ * Progression:
+ * 1. Artwork appears on canvas
+ * 2. Section number + period + title + date fade/slide in
+ * 3. Catalogue Details fades/slides in
+ * 4. Curatorial Note fades/slides in
+ * 5. Continuous frame scrubbing
+ * 6. Subtle transition to next artifact
  */
 export function createSectionScrollTimeline({
   sectionEl,
@@ -15,6 +22,9 @@ export function createSectionScrollTimeline({
   primaryTextEl,
   narrativeTextEl,
   technicalTextEl,
+  catalogueTextEl,
+  curatorialTextEl,
+  panelEl,
   onActive
 }) {
   const progressObj = { value: 0 };
@@ -32,7 +42,7 @@ export function createSectionScrollTimeline({
     }
   });
 
-  // 1. Progress driver (0 to 1)
+  // 1. Progress driver (0 to 1) across duration 10
   masterTl.to(
     progressObj,
     {
@@ -52,39 +62,65 @@ export function createSectionScrollTimeline({
   if (primaryTextEl) {
     masterTl.fromTo(
       primaryTextEl,
-      { opacity: 0, y: 25 },
+      { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" },
-      1.0
+      0.8
     );
+  }
+
+  // 3. Phase 2 Reveal: Catalogue Details (and outer panel)
+  const targetCatalogueEl = catalogueTextEl || technicalTextEl;
+  if (panelEl) {
+    masterTl.fromTo(
+      panelEl,
+      { opacity: 0, y: 15, scale: 0.98 },
+      { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power2.out" },
+      2.4
+    );
+  } else if (targetCatalogueEl) {
+    masterTl.fromTo(
+      targetCatalogueEl,
+      { opacity: 0, y: 15, scale: 0.98 },
+      { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power2.out" },
+      2.4
+    );
+  }
+
+  if (targetCatalogueEl && panelEl) {
+    masterTl.fromTo(
+      targetCatalogueEl,
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" },
+      2.5
+    );
+  }
+
+  // 4. Phase 3 Reveal: Curatorial Note
+  const targetCuratorialEl = curatorialTextEl || narrativeTextEl;
+  if (targetCuratorialEl) {
+    masterTl.fromTo(
+      targetCuratorialEl,
+      { opacity: 0, y: 12, scale: 0.99 },
+      { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power2.out" },
+      4.0
+    );
+  }
+
+  // 5. Gentle transition towards end of section
+  if (primaryTextEl) {
     masterTl.to(
       primaryTextEl,
-      { opacity: 0.85, duration: 1.0 },
-      3.5
+      { opacity: 0.25, y: -8, duration: 1.0, ease: "power2.in" },
+      8.8
     );
   }
 
-  // 3. Phase 2 Text Reveal: Supporting curatorial narrative & observations
-  if (narrativeTextEl) {
-    masterTl.fromTo(
-      narrativeTextEl,
-      { opacity: 0, y: 25 },
-      { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" },
-      3.8
-    );
+  const exitTarget = panelEl || targetCatalogueEl || targetCuratorialEl;
+  if (exitTarget) {
     masterTl.to(
-      narrativeTextEl,
-      { opacity: 0.25, duration: 1.0 },
-      6.5
-    );
-  }
-
-  // 4. Phase 3 Text Reveal: Archaeological metadata & specifications
-  if (technicalTextEl) {
-    masterTl.fromTo(
-      technicalTextEl,
-      { opacity: 0, y: 25 },
-      { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" },
-      6.5
+      exitTarget,
+      { opacity: 0.25, y: -8, duration: 1.0, ease: "power2.in" },
+      8.8
     );
   }
 
